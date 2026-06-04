@@ -75,6 +75,63 @@ The application configures parameters via `config.json` in the root workspace di
 
 ---
 
+## 🚀 Quick Start: Step-by-Step walkthrough
+
+Follow this guide to get the Alarm Clock application running and verify its capabilities:
+
+### Step 1: Setup virtual environment
+```bash
+python -m venv venv
+venv\Scripts\activate       # On Windows
+source venv/bin/activate    # On macOS/Linux
+pip install -r requirements.txt
+```
+
+### Step 2: Add Alarms (Natural Language & Standard)
+Create a daily recurring alarm:
+```bash
+python -m alarm_clock.main add "08:30" "Morning Standup" --tag work --description "Sync with team"
+```
+Create a relative one-off alarm (which defaults to running once):
+```bash
+python -m alarm_clock.main add "in 5 minutes" "Coffee Break" --tag personal --timezone Asia/Kolkata
+```
+
+### Step 3: List & Filter Alarms
+List all configured alarms:
+```bash
+python -m alarm_clock.main list
+```
+Filter alarms list using category tags:
+```bash
+python -m alarm_clock.main list --tag work
+```
+
+### Step 4: Search Alarms
+Query keywords across IDs, titles, descriptions, and tags:
+```bash
+python -m alarm_clock.main search "Coffee"
+```
+
+### Step 5: Run the Scheduler Loop
+Launch the background timer loop:
+```bash
+python -m alarm_clock.main run
+```
+*When the alarm triggers, it rings continuously. Type `d` to dismiss, or `s` to snooze.*
+
+### Step 6: Verify Stats & Backups
+Print current statistics:
+```bash
+python -m alarm_clock.main stats
+```
+Export current configurations to a backup file:
+```bash
+python -m alarm_clock.main export backup.json
+```
+
+---
+
 ## ⚙️ Usage Commands
 
 Run commands from the root folder using python's module runner:
