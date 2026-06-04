@@ -1,0 +1,5 @@
+{
+  "poll_interval": 5,
+  "default_snooze_minutes": 10,
+  "timezone": "Asia/Kolkata"
+}

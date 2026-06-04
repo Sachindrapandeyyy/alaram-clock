@@ -10,9 +10,9 @@ def test_config_defaults() -> None:
     os.environ.pop("ALARM_SNOOZE_MINUTES", None)
     os.environ.pop("ALARM_CHECK_INTERVAL_SECONDS", None)
 
-    config = AppConfig()
+    config = AppConfig(config_path="nonexistent.json")
     assert config.file_path == "alarms.json"
-    assert config.log_file == "alarm_clock.log"
+    assert config.log_file == "logs/alarm.log"
     assert config.default_snooze_minutes == 5
     assert config.check_interval_seconds == 2.0
 
@@ -25,7 +25,7 @@ def test_config_environment_overrides() -> None:
     os.environ["ALARM_CHECK_INTERVAL_SECONDS"] = "4.5"
 
     try:
-        config = AppConfig()
+        config = AppConfig(config_path="nonexistent.json")
         assert config.file_path == "custom_alarms.json"
         assert config.log_file == "custom_log.log"
         assert config.default_snooze_minutes == 10

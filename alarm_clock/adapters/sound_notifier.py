@@ -1,6 +1,7 @@
 import sys
 import threading
 import time
+from typing import Optional
 from alarm_clock.domain.models import Alarm
 from alarm_clock.use_cases.ports.notifier import AlarmNotifier
 
@@ -51,11 +52,15 @@ class SoundAlarmNotifier(AlarmNotifier):
         yellow = "\033[33m"
 
         alarm_time_str = alarm.time.strftime("%H:%M")
+        tz_info = f" ({alarm.timezone})" if alarm.timezone else ""
 
         # Visual banner
         print("\n" + "=" * 55)
         print(f"{red_bg}{bold}   !!! ALARM IS RINGING !!!   {reset}")
-        print(f"{bold}Time: {yellow}{alarm_time_str}{reset}")
+        print(f"{bold}Title: {yellow}{alarm.title}{reset}")
+        if alarm.description:
+            print(f"Description: {alarm.description}")
+        print(f"Time: {alarm_time_str}{tz_info}")
         print(f"Alarm ID: {cyan}{alarm.id}{reset}")
         print("=" * 55)
         

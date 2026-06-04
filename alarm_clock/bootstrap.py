@@ -1,4 +1,5 @@
 import logging
+import os
 import sys
 from alarm_clock.adapters.json_repository import JsonAlarmRepository
 from alarm_clock.adapters.sound_notifier import SoundAlarmNotifier
@@ -29,6 +30,11 @@ def bootstrap() -> ServiceContainer:
     if not logger.handlers:
         # 1. File Handler
         try:
+            # Ensure log directory exists
+            log_dir = os.path.dirname(os.path.abspath(config.log_file))
+            if log_dir:
+                os.makedirs(log_dir, exist_ok=True)
+            
             file_handler = logging.FileHandler(config.log_file, encoding="utf-8")
             file_handler.setFormatter(
                 logging.Formatter("%(asctime)s [%(levelname)s] %(name)s: %(message)s")

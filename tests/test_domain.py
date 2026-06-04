@@ -125,11 +125,15 @@ def test_alarm_serialization() -> None:
     assert serialized == {
         "id": "test-id",
         "time": "14:05",
+        "title": "Alarm",
+        "description": None,
         "is_recurring": False,
         "is_active": True,
         "snoozed_until": "2026-06-04T14:15:00",
         "snooze_count": 1,
         "last_triggered_at": "2026-06-04",
+        "timezone": None,
+        "tags": [],
     }
 
     deserialized = Alarm.from_dict(serialized)
