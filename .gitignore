@@ -1,0 +1,15 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# User databases and logs
+alarms.json
+alarm_clock.log
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
